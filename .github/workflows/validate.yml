@@ -1,0 +1,27 @@
+﻿name: Validate Infrastructure Config
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-compose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare dummy env file
+        run: cp .env.example .env
+
+      - name: Validate Docker Compose syntax
+        run: docker compose config -q
+
+      - name: Verify required deliverables exist
+        run: |
+          test -f README.md
+          test -f docker-compose.yml
+          test -f .env.example
+          ls *.pdf 1> /dev/null 2>&1
